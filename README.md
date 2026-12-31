@@ -36,3 +36,9 @@ python3 -m http.server 8641 --directory site
 Screenshots were captured at 1280×800 (2× DPR) with Playwright and converted
 with `cwebp -q 82 -resize 1200 0`. Re-capture whenever a showcased site gets a
 facelift, and drop the new `.webp` into `site/assets/shots/`.
+
+## Replacing cached files
+
+Cloudflare caches everything except the HTML for about four hours. When you change a
+file but keep its name (`styles.css`, `script.js`, a screenshot), bump the
+`?v=N` on its reference in `index.html`, or visitors keep getting the old one.

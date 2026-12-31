@@ -12,9 +12,4 @@ const io = new IntersectionObserver(
 );
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-// Hero elements are above the fold — reveal on load
-window.addEventListener('load', () => {
-  document.querySelectorAll('.hero .reveal, .ticker').forEach((el) => el.classList.add('in'));
-});
-
 document.getElementById('year').textContent = new Date().getFullYear();

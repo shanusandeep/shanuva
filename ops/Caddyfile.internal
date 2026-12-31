@@ -6,9 +6,23 @@
 	file_server
 
 	header {
-		Cache-Control "public, max-age=3600"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		# Cloudflare injects its analytics beacon, hence the cloudflareinsights hosts.
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 		-Server
 	}
+	# "?" sets a default, so the more specific rules below win.
+	header ?Cache-Control "public, max-age=3600"
+	@html path / *.html
+	header @html Cache-Control "no-cache"
 	@assets path /assets/*
 	header @assets Cache-Control "public, max-age=604800"
+
+	handle_errors 404 {
+		header Cache-Control "no-cache"
+		rewrite * /404.html
+		file_server
+	}
 }
