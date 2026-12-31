@@ -39,6 +39,6 @@ facelift, and drop the new `.webp` into `site/assets/shots/`.
 
 ## Replacing cached files
 
-Cloudflare caches everything except the HTML for about four hours. When you change a
+Everything except the HTML is cached (`assets/` for 7 days, CSS and JS for ~4 hours). When you change a
 file but keep its name (`styles.css`, `script.js`, a screenshot), bump the
 `?v=N` on its reference in `index.html`, or visitors keep getting the old one.
